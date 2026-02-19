@@ -1,0 +1,16 @@
+[Unit]
+Description=Telegram Clipboard Sync
+After=graphical-session.target
+
+[Service]
+ExecStart=__UV_PATH__ run __SCRIPT_PATH__
+Environment=XDG_SESSION_TYPE=__SESSION_TYPE__
+Environment=WAYLAND_DISPLAY=__WAYLAND_DISPLAY__
+Environment=DISPLAY=__X_DISPLAY__
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+EnvironmentFile=%h/.config/telegram-clipboard/env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
